@@ -34,7 +34,7 @@ Consider a simplified time budget. Suppose a task originally takes 100 seconds: 
 | Other steps | 10 seconds | 10 seconds |
 | Total time | 100 seconds | 19 seconds |
 
-![Amdahl's law: a 10× speedup in model computation makes the remaining execution steps the main bottleneck](/assets/images/essays/gpu-cpu/02_amdahl_bottleneck_chart.png)
+![Amdahl's law: a 10× speedup in model computation makes the remaining execution steps the main bottleneck](/assets/images/essays/gpu-cpu/02_amdahl_bottleneck_chart-en.png)
 
 The GPU's portion becomes ten times faster, but the whole task speeds up by only about 5.3 times. Steps that originally accounted for one-tenth of the time now take more than half of it.
 
@@ -98,7 +98,7 @@ For a hypothetical 10 gigawatts of new capacity:
 | 30% | 570 million | About 4.45 million processors |
 | 60% | 840 million | About 6.56 million processors |
 
-![How a change in data-center workloads affects CPU core requirements](/assets/images/essays/gpu-cpu/05_datacenter_cpu_demand_chart.png)
+![How a change in data-center workloads affects CPU core requirements](/assets/images/essays/gpu-cpu/05_datacenter_cpu_demand_chart-en.png)
 
 The 10-gigawatt capacity assumption, configuration shares, linear interpolation, and conversion at 128 cores per processor are illustrative. They are not an annual forecast or an industry-average configuration. Nor are cores from different architectures fully interchangeable.
 

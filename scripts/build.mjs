@@ -84,6 +84,27 @@ function loadEssays() {
   for (const lang of LANGS) essays[lang].sort((a, b) => b.date - a.date || a.slug.localeCompare(b.slug));
   for (const e of essays.en) e.alt = essays.zh.find((z) => z.slug === e.slug) || null;
   for (const z of essays.zh) z.alt = essays.en.find((e) => e.slug === z.slug) || null;
+  // Enforce bilingual figure language isolation: English essays use English figures (*-en.*), Chinese essays use Chinese figures (*-zh.*).
+  const imgTag = (src, tag) => new RegExp(`(?:^|[-_])${tag}(?:[-_]|$)`, 'i').test(src.split('/').pop().replace(/\.[^.]+$/, ''));
+  const extractImgs = (html) => [...html.matchAll(/<figure class="essay-figure"><img src="([^"]+)"/g)].map((m) => m[1]);
+  for (const lang of LANGS) {
+    const otherLang = other(lang);
+    for (const e of essays[lang]) {
+      for (const src of extractImgs(e.html)) {
+        if (!existsSync(join(ROOT, src.slice(1)))) throw new Error(`${e.slug}.${lang}.md: missing essay image ${src}`);
+        if (imgTag(src, otherLang)) throw new Error(`${e.slug}.${lang}.md: must not use ${otherLang} figure ${src}`);
+      }
+    }
+  }
+  for (const e of essays.en) {
+    if (!e.alt) continue;
+    const zhSet = new Set(extractImgs(e.alt.html));
+    for (const src of extractImgs(e.html)) {
+      if (zhSet.has(src) && /\.(png|svg|webp)$/i.test(src) && !imgTag(src, 'neutral')) {
+        throw new Error(`${e.slug}: EN and ZH essays must not share chart/diagram ${src}; provide separate *-en and *-zh figures`);
+      }
+    }
+  }
   return essays;
 }
 

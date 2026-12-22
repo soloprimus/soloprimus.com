@@ -34,7 +34,7 @@ AI算力的抢购清单上，CPU正变得越来越显眼。
 | 其他步骤 | 10秒 | 10秒 |
 | 总耗时 | 100秒 | 19秒 |
 
-![阿姆达尔定律简析：局部提速10倍，执行环节成为主要耗时瓶颈](/assets/images/essays/gpu-cpu/02_amdahl_bottleneck_chart.png)
+![阿姆达尔定律简析：局部提速10倍，执行环节成为主要耗时瓶颈](/assets/images/essays/gpu-cpu/02_amdahl_bottleneck_chart-zh.png)
 
 GPU负责的部分快了10倍，整项任务只快了约5.3倍。原来占十分之一的其他步骤，此时已经占去超过一半的时间。
 
@@ -100,7 +100,7 @@ Arm在2026年3月的演讲中估算，传统AI数据中心每吉瓦对应约3000
 | 30% | 5.7亿 | 约445万颗 |
 | 60% | 8.4亿 | 约656万颗 |
 
-![数据中心任务结构演变对CPU核心需求的影响](/assets/images/essays/gpu-cpu/05_datacenter_cpu_demand_chart.png)
+![数据中心任务结构演变对CPU核心需求的影响](/assets/images/essays/gpu-cpu/05_datacenter_cpu_demand_chart-zh.png)
 
 这里的10吉瓦、配置占比、线性插值和128核换算，都用于展示情景，不代表年度预测或行业平均配置。不同架构的核心也不能完全等量替代。
 

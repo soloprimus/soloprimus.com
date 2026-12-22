@@ -70,7 +70,7 @@ date: 2026-12-22
 
 目前这只是微软高管的访谈表态，还没有第三方公开实测能证明 AI 写的底层代码能追上 CUDA 几成功力。但如果这套办法在 2027 年真的跑通，自研芯片最慢、最烧钱的那道软件墙就会变薄，英伟达靠生态赚高毛利的底气，也会第一次遇到实质冲击。
 
-![配图 1](/assets/images/essays/custom-ai-chips-ledger/fig01-profit-risk-flow.png)
+![自研 AI 芯片产业链利益与风险流向：科技大厂独自承担研发、软件适配与过时风险，博通等定制伙伴先锁定设计出货毛利，英伟达依托通用软件生态守住溢价](/assets/images/essays/custom-ai-chips-ledger/fig01-profit-risk-flow-zh.png)
 
 ## 既然这么难省钱，五家大厂为什么还要硬造？
 

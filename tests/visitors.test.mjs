@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
 
@@ -379,4 +379,37 @@ test('Only real document requests count; statistics, feeds, bots and missing pag
   const unavailable = await worker.fetch(new Request('https://soloprimus.com/api/visitors'), {}, ctx);
   assert.equal(unavailable.status, 503);
   storage.db.close();
+});
+
+test('Bilingual essays enforce language-matched figures and valid local image assets', () => {
+  const rootUrl = new URL('../', import.meta.url);
+  const essaysDir = new URL('../content/essays/', import.meta.url);
+  const files = readdirSync(essaysDir).filter(f => f.endsWith('.md')).sort();
+  const bySlug = new Map();
+  const hasTag = (src, tag) => new RegExp(`(?:^|[-_])${tag}(?:[-_]|$)`, 'i').test(src.split('/').pop().replace(/\.[^.]+$/, ''));
+  const imgPattern = /^!\[([^\]]*)\]\((\/assets\/images\/essays\/[a-zA-Z0-9_./-]+\.(?:png|jpe?g|webp|svg))\)$/gm;
+
+  for (const file of files) {
+    const match = file.match(/^([a-z0-9-]+)\.(en|zh)\.md$/);
+    assert.ok(match, `Unexpected essay filename: ${file}`);
+    const [, slug, lang] = match;
+    const text = readFileSync(new URL(file, essaysDir), 'utf8');
+    const imgs = [...text.matchAll(imgPattern)].map(m => ({ alt: m[1].trim(), src: m[2] }));
+    for (const { alt, src } of imgs) {
+      assert.ok(existsSync(new URL(src.slice(1), rootUrl)), `${file}: missing image ${src}`);
+      assert.ok(!hasTag(src, lang === 'en' ? 'zh' : 'en'), `${file}: wrong language image ${src}`);
+      if (lang === 'zh') assert.ok(!/^配图\s*\d*$/.test(alt), `${file}: generic placeholder caption "${alt}"`);
+    }
+    if (!bySlug.has(slug)) bySlug.set(slug, { en: [], zh: [] });
+    bySlug.get(slug)[lang] = imgs.map(i => i.src);
+  }
+
+  for (const [slug, pair] of bySlug) {
+    const zhSet = new Set(pair.zh);
+    for (const src of pair.en) {
+      if (zhSet.has(src) && /\.(png|svg|webp)$/i.test(src)) {
+        assert.ok(hasTag(src, 'neutral'), `${slug}: EN and ZH essays must not share chart/diagram ${src}`);
+      }
+    }
+  }
 });

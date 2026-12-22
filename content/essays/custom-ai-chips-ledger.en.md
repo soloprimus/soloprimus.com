@@ -66,7 +66,7 @@ In October 2026, however, Microsoft Azure hardware VP Saurabh Dighe pointed to a
 
 For now, that remains an executive interview claim without independent third-party benchmarks against CUDA. If AI-generated kernel optimization genuinely works at scale in 2027, the slowest and most expensive wall protecting Nvidia's margin—the software moat—will begin to thin.
 
-![Risk and margin distribution across custom AI silicon: hyperscalers bear fixed R&D, software porting, migration, and obsolescence risk while Broadcom locks in design/shipping margins and Nvidia defends general-purpose software economics.](/assets/images/essays/custom-ai-chips-ledger/fig01-profit-risk-flow.png)
+![Risk and margin distribution across custom AI silicon: hyperscalers bear fixed R&D, software porting, migration, and obsolescence risk while Broadcom locks in design/shipping margins and Nvidia defends general-purpose software economics.](/assets/images/essays/custom-ai-chips-ledger/fig01-profit-risk-flow-en.png)
 
 ## Why Five Giants Keep Building Anyway
 

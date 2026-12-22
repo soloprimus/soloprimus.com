@@ -91,7 +91,7 @@
 <p>模型计算主要依靠GPU，代码执行和大量工具工作依靠CPU。一次任务要在这些环节之间往返，交付速度取决于整条流程。</p>
 <p>算一笔简化的时间账：假设完成一项任务原本需要100秒，其中模型计算占90秒，其他暂时无法加速的步骤占10秒。</p>
 <div class="essay-table-wrap" tabindex="0"><table class="essay-table"><thead><tr><th scope="col">环节</th><th scope="col" class="align-right">GPU升级前</th><th scope="col" class="align-right">模型计算提速10倍后</th></tr></thead><tbody><tr><th scope="row">模型计算</th><td class="align-right">90秒</td><td class="align-right">9秒</td></tr><tr><th scope="row">其他步骤</th><td class="align-right">10秒</td><td class="align-right">10秒</td></tr><tr><th scope="row">总耗时</th><td class="align-right">100秒</td><td class="align-right">19秒</td></tr></tbody></table></div>
-<figure class="essay-figure"><img src="/assets/images/essays/gpu-cpu/02_amdahl_bottleneck_chart.png" alt="阿姆达尔定律简析：局部提速10倍，执行环节成为主要耗时瓶颈" loading="lazy" decoding="async"><figcaption>阿姆达尔定律简析：局部提速10倍，执行环节成为主要耗时瓶颈</figcaption></figure>
+<figure class="essay-figure"><img src="/assets/images/essays/gpu-cpu/02_amdahl_bottleneck_chart-zh.png" alt="阿姆达尔定律简析：局部提速10倍，执行环节成为主要耗时瓶颈" loading="lazy" decoding="async"><figcaption>阿姆达尔定律简析：局部提速10倍，执行环节成为主要耗时瓶颈</figcaption></figure>
 <p>GPU负责的部分快了10倍，整项任务只快了约5.3倍。原来占十分之一的其他步骤，此时已经占去超过一半的时间。</p>
 <p>这就是阿姆达尔定律揭示的约束：<strong>任务规模固定时，局部加速的收益，会受到剩余步骤的限制。</strong>表中的数字用于说明机制，并非真实智能体的平均耗时。<a href="https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#strong-scaling-and-amdahl-s-law">英伟达CUDA最佳实践指南</a></p>
 <p>但瓶颈更突出，还不等于CPU需求一定增长。每天只处理同样数量的任务，GPU升级可能只是缩短等待；网络延迟、磁盘访问和串行依赖，也未必能靠增加CPU解决。</p>
@@ -122,7 +122,7 @@
 <blockquote><p>新增CPU核心需求 = G ×（3000万 + 9000万 × p）</p></blockquote>
 <p>以假设的10吉瓦新增容量为例，结果如下：</p>
 <div class="essay-table-wrap" tabindex="0"><table class="essay-table"><thead><tr><th scope="col">高CPU需求智能体配置占比</th><th scope="col" class="align-right">所需CPU核心</th><th scope="col" class="align-right">按每颗128核折算</th></tr></thead><tbody><tr><th scope="row">10%</th><td class="align-right">3.9亿</td><td class="align-right">约305万颗</td></tr><tr><th scope="row">30%</th><td class="align-right">5.7亿</td><td class="align-right">约445万颗</td></tr><tr><th scope="row">60%</th><td class="align-right">8.4亿</td><td class="align-right">约656万颗</td></tr></tbody></table></div>
-<figure class="essay-figure"><img src="/assets/images/essays/gpu-cpu/05_datacenter_cpu_demand_chart.png" alt="数据中心任务结构演变对CPU核心需求的影响" loading="lazy" decoding="async"><figcaption>数据中心任务结构演变对CPU核心需求的影响</figcaption></figure>
+<figure class="essay-figure"><img src="/assets/images/essays/gpu-cpu/05_datacenter_cpu_demand_chart-zh.png" alt="数据中心任务结构演变对CPU核心需求的影响" loading="lazy" decoding="async"><figcaption>数据中心任务结构演变对CPU核心需求的影响</figcaption></figure>
 <p>这里的10吉瓦、配置占比、线性插值和128核换算，都用于展示情景，不代表年度预测或行业平均配置。不同架构的核心也不能完全等量替代。</p>
 <p>这笔账揭示的关键是：<strong>即使新增容量相同，仅任务结构变化，就可能让CPU需求相差一倍以上。</strong></p>
 <p>要进一步计算全球缺口，还需要加入通用服务器更新、既有AI设施升级和设备复用，再与各厂商的实际有效供给比较。目前公开数据还不足以填齐这张账本。</p>
