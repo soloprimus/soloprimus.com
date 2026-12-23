@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>只能输出文字的 GPT-Ada，为什么能开机械臂、做游戏、画芯片？ · 凌霄</title>
+<meta name="description" content="能看图片、听声音，输出却只有文字。看完 OpenAI 官方安全报告、演示和第三方榜单，聊聊 GPT-Ada 怎么指挥机械臂、搭 3D 游戏、省显卡钱，又为什么不对普通人开放。">
+<link rel="canonical" href="https://soloprimus.com/zh/essays/gpt-ada-multimodal/">
+<link rel="alternate" hreflang="zh-CN" href="https://soloprimus.com/zh/essays/gpt-ada-multimodal/">
+<link rel="alternate" hreflang="en" href="https://soloprimus.com/essays/gpt-ada-multimodal/">
+<link rel="alternate" hreflang="x-default" href="https://soloprimus.com/essays/gpt-ada-multimodal/">
+<link rel="alternate" type="application/rss+xml" title="凌霄 SOLO PRIMUS" href="/zh/feed.xml">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fdfcf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151615" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="凌霄 SOLO PRIMUS">
+<meta property="og:type" content="article">
+<meta property="og:title" content="只能输出文字的 GPT-Ada，为什么能开机械臂、做游戏、画芯片？ · 凌霄">
+<meta property="og:description" content="能看图片、听声音，输出却只有文字。看完 OpenAI 官方安全报告、演示和第三方榜单，聊聊 GPT-Ada 怎么指挥机械臂、搭 3D 游戏、省显卡钱，又为什么不对普通人开放。">
+<meta property="og:url" content="https://soloprimus.com/zh/essays/gpt-ada-multimodal/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://soloprimus.com/assets/og/zh-gpt-ada-multimodal.png?v=cf6e92d512">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/figtree/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/fonts.css?v=f9663c4608">
+<link rel="stylesheet" href="/assets/css/site.css?v=3ab89e03bb">
+<script>try{var s=localStorage.getItem('soloprimus-theme');document.documentElement.dataset.theme=s==='dark'||s==='light'?s:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){}</script>
+<script src="/assets/js/site.js?v=bcfc0a25f4" defer></script>
+<script src="/assets/js/visitor-globe.js?v=1c2261a818" defer></script>
+<script src="/assets/js/article-reading.js?v=4e024d176b" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"只能输出文字的 GPT-Ada，为什么能开机械臂、做游戏、画芯片？","description":"能看图片、听声音，输出却只有文字。看完 OpenAI 官方安全报告、演示和第三方榜单，聊聊 GPT-Ada 怎么指挥机械臂、搭 3D 游戏、省显卡钱，又为什么不对普通人开放。","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"zh-CN","author":{"@id":"https://soloprimus.com/#person"},"publisher":{"@id":"https://soloprimus.com/#person"},"mainEntityOfPage":"https://soloprimus.com/zh/essays/gpt-ada-multimodal/","url":"https://soloprimus.com/zh/essays/gpt-ada-multimodal/","image":"https://soloprimus.com/assets/og/zh-gpt-ada-multimodal.png?v=cf6e92d512"},{"@type":"Person","@id":"https://soloprimus.com/#person","name":"Solo Primus","alternateName":["SOLO PRIMUS","凌霄"],"url":"https://soloprimus.com/about/","jobTitle":"Assistant Professor","description":"I’m Dr. Solo Primus, Assistant Professor.","knowsAbout":["Economics","Investing","Artificial intelligence","Self-improvement"],"sameAs":["https://x.com/thesoloprimus","https://substack.com/@soloprimus","https://github.com/soloprimus","https://www.youtube.com/@SoloPrimus"]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/zh/" aria-label="凌霄 SOLO PRIMUS，返回首页"><svg class="brand-mark" viewBox="0 0 100 80" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 6 63.8 24C63 28.5 52 32 43 39C34 46 37 51.5 45 59C55 69 51 74 36 74H4Z M66.5 27.5 96 74H81C76 64 66 57.5 56 51C45 44 46 40 53 35.5C59 32 63.5 31 66.5 27.5Z"/></svg><span class="brand-name">SOLO PRIMUS</span><span class="brand-cn">凌霄</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a href="/zh/essays/" aria-current="page">文章</a>
+      <a href="/zh/#topics">主题</a>
+      <a href="/zh/about/">关于</a>
+      <a href="#follow">订阅</a>
+      <a class="lang-link" href="/essays/gpt-ada-multimodal/?lang=en" hreflang="en" lang="en" title="阅读英文版网站">English</a>
+    </nav>
+    <div class="header-tools">
+      <button class="icon-btn theme-toggle" type="button" aria-label="切换到深色模式" data-label-dark="切换到深色模式" data-label-light="切换到浅色模式"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="打开菜单" data-label-open="打开菜单" data-label-close="关闭菜单"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap article-layout">
+  <article class="article" data-reading-article="gpt-ada-multimodal" data-reading-lang="zh">
+    <header class="article-head">
+      <a class="topic-tag" href="/zh/essays/#ai">AI</a>
+      <h1>只能输出文字的 GPT-Ada，为什么能开机械臂、做游戏、画芯片？</h1>
+      <p class="article-dek">能看图片、听声音，输出却只有文字。看完 OpenAI 官方安全报告、演示和第三方榜单，聊聊 GPT-Ada 怎么指挥机械臂、搭 3D 游戏、省显卡钱，又为什么不对普通人开放。</p>
+      <p class="byline"><span>作者 <a href="/zh/about/">凌霄</a></span><span aria-hidden="true">·</span><time datetime="2026-12-23">2026年12月23日</time><span aria-hidden="true">·</span><span>阅读约 14 分钟</span><span aria-hidden="true">·</span><a href="/essays/gpt-ada-multimodal/?lang=en" hreflang="en">阅读英文版</a></p>
+      <div class="reading-tools" hidden>
+        <span class="reading-total" data-reading-total title="从此功能上线起累计，按浏览器去重；刷新、重复访问与中英文切换不会重复增加。更换浏览器、设备或清除存储可能重复计数。">累计人数加载中…</span>
+        <span class="reading-presence" title="中英文版合并统计，每 20 秒更新；离开后约一分钟内移出统计。同一浏览器多标签只计一人。"><span class="reading-dot" aria-hidden="true"></span><span data-reading-count>正在连接实时人数…</span></span>
+        <span class="reading-hint">选中文字，可划线留存</span>
+        <button class="reading-clear" type="button" hidden>清除本文划线</button>
+      </div>
+      <p class="reading-status sr-only" role="status" aria-live="polite"></p>
+    </header>
+    <nav class="toc" aria-labelledby="toc-title">
+      <p id="toc-title">本文目录</p>
+      <ol>
+        <li><a href="#section-1">它明明只能输出文字，多模态到底强在哪</a></li>
+        <li><a href="#section-2">先看真实世界：机器人学会了先看清楚再动手</a></li>
+        <li><a href="#section-3">再看三维世界：不做死画面，直接搭能改能玩的真工程</a></li>
+        <li><a href="#section-4">写软件、画芯片、省算力，它在干重活</a></li>
+        <li><a href="#section-5">既然这么强，为什么不给普通人用</a></li>
+        <li><a href="#section-6">写在最后</a></li>
+      </ol>
+    </nav>
+    <div class="prose" data-reading-prose>
+<p>2026 年 12 月 21 日，OpenAI 发布了一个企业合作项目 Voyager，也公布了自己目前最强的模型，GPT-Ada。</p>
+<p>这两天网上到处都是它的演示，双臂机器人抓东西、两周做出两个 3D 游戏、从零画一颗芯片，看着都很唬人。</p>
+<p>我没拿到测试资格。它没有进 ChatGPT，也没有公开接口，目前只给通过审核的企业和研究机构用。所以这篇不装上手测过，只聊过去两天能查到的官方安全报告、演示视频，还有几家第三方机构放出来的实测数据。</p>
+<p>OpenAI 在博客里说，他们还在摸清这个模型的边界，但它已经在公司内部带来了很大的变化。</p>
+<h2 id="section-1">它明明只能输出文字，多模态到底强在哪</h2>
+<p>很多报道说 GPT-Ada 支持文字、图片、音频、视频四种输入。我翻了 OpenAI 官方的安全报告：它原生只接收文字、图片、声音三种输入，往外也只输出纯文字。</p>
+<p>有些媒体把视频输入也写进去了，是跟前几天发布的公开旗舰 GPT-6.3 Astra 搞混了。OpenAI 安全报告里给 GPT-Ada 列的清单，没有原生视频输入，它也不是 Sora 那种直接生成画面的模型，更不会直接输出语音。</p>
+<p>声音输入倒是挺实用。它比平时把语音转成文字好用很多，能直接听出音准偏了没有、节奏对不对、周围有没有异响，还有人说话时的轻重音。后面那些短片里的配乐，其实是它写代码合成出来的。</p>
+<p>既然只能输出文字，那那些 3D 游戏、雨中赛车、双臂机器人，到底是怎么做出来的？</p>
+<p><mark class="key">因为它输出的文字，就是代码。它自己不画画，也不伸手搬东西，只是看懂图片里的细节、听懂口头指点，然后直接写代码去指挥外面的专业软件和真实机器干活。</mark></p>
+<p>而且它的工作方式，和平时聊天完全不同。平时用 ChatGPT，问一句，等几秒就回一句。GPT-Ada 不一样。OpenAI 给它配了多档思考深度，还加了一个“持久模式”，可以直接给它划出 2 小时、4 小时、8 小时，最高 24 小时的模拟工作时间。</p>
+<p>在这段时间里，它会写代码交给外面的编译器、3D 软件或物理模拟器去跑，然后看报错、看新生成的画面，不对就接着改，甚至一次分出几十个小助手同时推进，一直磨到通过检查为止。</p>
+<p>OpenAI 同期几条产品线的分工也很清楚。GPT-6.3 Astra 是给普通人和开发者日常用的全能旗舰，能直接读视频。GPT-6.1 Terra 主要用来操作电脑桌面。GPT-Ada 则用来处理那种耗时很长、对错一测就能知道的复杂工程。</p>
+<p>OpenAI 在发布会视频的第一帧，放了这样一句话。</p>
+<figure class="essay-figure"><img src="/assets/images/essays/gpt-ada-multimodal/real01-openai-voyager-opener.jpg" alt="OpenAI Voyager 发布会开场画面：“接下来你看到的一切，均完全由 GPT-Ada 创造。”（图源：@OpenAI）" loading="lazy" decoding="async"><figcaption>OpenAI Voyager 发布会开场画面：“接下来你看到的一切，均完全由 GPT-Ada 创造。”（图源：@OpenAI）</figcaption></figure>
+<p>听着口气很大，其实就是这么一套办法：看图听音、写代码调工具、错了自己改。</p>
+<h2 id="section-2">先看真实世界：机器人学会了先看清楚再动手</h2>
+<p>学术界和行业里办过一场机器人盲测比赛，叫 RoboColiseum 第二赛季，由多所高校和英伟达等机构联合搭建。比赛有 50 道贴近日常和工厂的操作题，考场里还会换四种完全不同的机器人，从桌面机械臂到宇树 G1 人形机器人都有。</p>
+<p>以前让 AI 控制机器人，工程师得提前写好一堆固定动作，或者赛前专门练习。这次 OpenAI 给 GPT-Ada 接了一套开源工具（OpenRUA），不预设固定动作库，只把摄像头画面和底层控制口交给它，让它现场看画面、现场写控制程序。</p>
+<p>在完全没有赛前练习的情况下，GPT-Ada 考了 <strong>58.4 分</strong>，排到第一。</p>
+<p>第二名 HexaShell 用的是上一代 GPT-6.2 Astra，而且带了赛前专门练习和定制工具，考了 54.1 分。OpenAI 自家的公开旗舰 GPT-6.3 Astra 是 39.31 分。同场同样没练习的，谷歌 Gemini 4 Neon 是 24.4 分，Claude Fable 5.2 是 18.3 分，Claude Opus 5.5 是 11.8 分（这三家接的是另一套框架）。没提前复习，GPT-Ada 的分数是同场零练习对手 Gemini 4 Neon 的两倍多，还赢过了赛前特训的队伍。</p>
+<p>演示视频比分数更有意思。</p>
+<p>第一个演示是让机器人打开 3D 打印机的门，把里面一个从来没见过的花瓶取出来放好，再关上门。结果机械爪刚把花瓶拎出来，花瓶在手里夹歪了。换成以前的程序，大概率就这么歪着往下放，直接摔倒或者卡住。但 GPT-Ada 发现主视角看不清歪了多少，自己把旁边另一条空闲的机械臂抬起来，用手腕上的摄像头从侧面凑近补拍了一眼，算清角度，再把花瓶扶正放好。</p>
+<p>它已经知道自己刚才那个角度没看清，还会主动挪相机多看一眼。</p>
+<p>不过官方在视频说明里留了句实话：那段看着很顺滑的 58 秒视频，是 4 次运行剪到一起的。算上中途断网等待，真机前前后后一共磨了大概 73 分钟。</p>
+<p><mark class="key">这说明机器人的空间理解和临场应变确实变强了，但离真正进工厂、进家里干活还早。</mark></p>
+<p>另一个演示是真机弹钢琴，曲子是柴可夫斯基的《糖梅仙子之舞》。研究员站在旁边直接开口提意见。GPT-Ada 听完反馈，不会拿真机械手硬试，而是先在电脑的物理模拟环境里反复试手指怎么落键，试好了再让真机器弹。不到 20 分钟，它从 59 个音符漏弹 12 个，练到了 59 个音符全对。</p>
+<p>OpenAI 还放了这套虚实配合的同屏实拍，让两只机械臂把一颗红球抛进另一只手端着的杯子里。左边是 1 倍速电脑模拟，右边是 4.1 倍速真实机器。</p>
+<figure class="essay-figure"><img src="/assets/images/essays/gpt-ada-multimodal/real02-openai-robotics-sim2real.jpg" alt="OpenAI 官方机器人实测同屏对比：左为 1.0× 物理仿真，右为 4.1× Franka 双臂真机抛球入杯（图源：@OpenAI）" loading="lazy" decoding="async"><figcaption>OpenAI 官方机器人实测同屏对比：左为 1.0× 物理仿真，右为 4.1× Franka 双臂真机抛球入杯（图源：@OpenAI）</figcaption></figure>
+<p>先在电脑里把动作算准、练熟，再上真机执行，比盲目硬试省事得多。</p>
+<h2 id="section-3">再看三维世界：不做死画面，直接搭能改能玩的真工程</h2>
+<p>过去两年大家见过不少 AI 生成的视频，看着很逼真，但真要拿来干活有个麻烦：画面是死的。想把屋里的灯调暗、把桌子挪开，或者改一下角色跑起来的样子，没法直接改，只能重抽。</p>
+<p>GPT-Ada 走的是另一条路。它直接写代码去操作专业 3D 和游戏软件，比如虚幻引擎和 Blender。</p>
+<p>OpenAI 找了两家动画团队合作，把制作中的动画电影《CRITTERZ》的原画和设定交给 GPT-Ada，大概只用了两周，就在虚幻引擎里搭出了一个可以上手玩的 3D 小岛。为了调清楚主角小雪怪 Skye 游完泳怎么抖干毛发，他们甚至直接用 GPT-Ada 搭出了一整套角色调试工具。</p>
+<figure class="essay-figure"><img src="/assets/images/essays/gpt-ada-multimodal/real03-critterz-character-studio.jpg" alt="OpenAI 借助 GPT-Ada 搭出的《CRITTERZ》Character Studio 3D 角色调试台，支持 70fps 实时预览、风力与潮湿毛发调节及 GLB 模型导出（图源：@OpenAI）" loading="lazy" decoding="async"><figcaption>OpenAI 借助 GPT-Ada 搭出的《CRITTERZ》Character Studio 3D 角色调试台，支持 70fps 实时预览、风力与潮湿毛发调节及 GLB 模型导出（图源：@OpenAI）</figcaption></figure>
+<p>你看右边那一排毛发、风力、潮湿度的调节开关，还有右上角直接导出 3D 模型的按钮。这些都是团队能直接打开改参数、导进游戏的 3D 文件，跟只能看一遍的死视频完全不同。</p>
+<p>另一款两周搭出来的游戏原型叫《Bite Size Town》，请了 Epic Games 的专家给建议。你一开始是个小订书机，一路吃掉屋里的东西越变越大，直到把整栋房子吞掉。满屋子几百件家具杂物全都能撞碎破坏，下面就是搭出来的阁楼实机画面。</p>
+<figure class="essay-figure"><img src="/assets/images/essays/gpt-ada-multimodal/real04-bite-size-town-unreal.jpg" alt="GPT-Ada 两周内在 Unreal Engine 中搭建的原创可破坏物理游戏《Bite Size Town》阁楼实机画面（图源：@OpenAI）" loading="lazy" decoding="async"><figcaption>GPT-Ada 两周内在 Unreal Engine 中搭建的原创可破坏物理游戏《Bite Size Town》阁楼实机画面（图源：@OpenAI）</figcaption></figure>
+<p>虚幻引擎背后的公司 Epic Games 也深度参与了测试。首席运营官 Daniel Vogel 对彭博社说，过去几周团队靠 GPT-Ada 生成了数以万计能直接进生产线的游戏资产。他在 OpenAI 博客里还补了一句，说游戏开发以后再也不会一样了，最让他高兴的是，团队终于可以把脑子里的各种点子都快速做出来试试。</p>
+<p>还有一段传得很火的雨林赛车短片，是用开源 3D 软件 Blender，直接从一段文字描述建出来的。车轮每秒按路面起伏算好几百次颠簸，挡风玻璃上的雨滴、车手转头时头盔的反光，连同步音效全都是代码算出来的。</p>
+<p>不过这里得说准：OpenAI 原文没写死这段就是 GPT-Ada 单独做的，只写了“某款 Voyager 候选模型”。但看下面这张座舱画面，确实很难一眼相信这是代码建出来的。</p>
+<figure class="essay-figure"><img src="/assets/images/essays/gpt-ada-multimodal/real05-blender-rally-cockpit.jpg" alt="某款 Voyager 候选模型从纯文本在 Blender 中构建的雨林湿地拉力赛座舱实景（图源：@OpenAI）" loading="lazy" decoding="async"><figcaption>某款 Voyager 候选模型从纯文本在 Blender 中构建的雨林湿地拉力赛座舱实景（图源：@OpenAI）</figcaption></figure>
+<p>在专门考大模型“写代码做短片”的人类盲测榜（Higgsfield Arena）上，GPT-Ada 也排到了第一，早期一轮人类盲投胜率接近九成。</p>
+<h2 id="section-4">写软件、画芯片、省算力，它在干重活</h2>
+<p>做游戏之外，大公司更看重它写底层软件、画芯片和省显卡钱的能力。</p>
+<p>先看开源可查的软件项目。OpenAI 在 GitHub 上放了一个叫 <code>jillclimb</code> 的代码库。他们只派了 1 名工程师，同时指挥大概 70 个 GPT-Ada 分身一起写代码，花了两天，写出超过 37.5 万行能安全运行网页脚本的底层引擎，不依赖任何现成外部代码包。这位工程师只发了 88 条消息、一共 2,130 个英文单词，引擎就在核心标准测试里过了 98% 以上。算上全程发的 4,157 个词，人每敲 1 个词，AI 团队平均产出 90 多行经过测试的代码。</p>
+<p>Shopify 资深工程师 Tom Pritchard 用它攻关了两周难题，测完说这是他见过进步最大的一次，两小时推进的进度，超过了以前版本做好几天。</p>
+<p>不过它也不是每项编程考试都第一。在独立机构 Epoch AI 和 METR 联合出的黑盒重构测试（MirrorCode，不给源码，只让 AI 观察软件行为然后从头重写）里，GPT-Ada 考了 91%，比上一代 GPT-6.2 Astra 的约 68% 涨了一大截，但第一名还是 Anthropic 的 Claude Fable 5.2，成绩大约在 99%。</p>
+<p>再看芯片设计。OpenAI 只给了一份纯文字规格书，限定好芯片面积，让 GPT-Ada 从零画一颗 64 位 RISC-V 处理器核心。在最高思考档位下，90% 的方案通过了标准检查，还在模拟环境里把 Linux 系统启动了起来，通过验收的设计平均预估速度是参考核心的 5 倍。</p>
+<p>得提醒一句，这些全都在电脑里的仿真软件上跑通，<strong>还没拿去芯片厂真正制造出来（流片）</strong>。下面就是 OpenAI 公开的芯片仿真启动界面，能看到从固件、Linux 内核一路跑到内存检测的流程。</p>
+<figure class="essay-figure"><img src="/assets/images/essays/gpt-ada-multimodal/real06-riscv-rtl-sim.jpg" alt="OpenAI 官方公布的 64 位 RISC-V 乱序核 RTL 仿真启动界面，仅在仿真软件中跑通、尚未物理流片（图源：@OpenAI）" loading="lazy" decoding="async"><figcaption>OpenAI 官方公布的 64 位 RISC-V 乱序核 RTL 仿真启动界面，仅在仿真软件中跑通、尚未物理流片（图源：@OpenAI）</figcaption></figure>
+<p>即便还停在仿真阶段，AMD 企业院士 Alex Starr 也直言，AI 参与复杂芯片设计的拐点来得比他们想得更快。OpenAI 总裁 Greg Brockman 甚至反问，以后设计芯片怎么能不用上这类能力。</p>
+<p>比起画新芯片，半导体研究机构 SemiAnalysis 干脆直接算了笔硬件账。他们拿英伟达 GB300 和 AMD MI355X 两套顶级整柜服务器，去跑开源大模型 Kimi K3.1 Pro，让 GPT-Ada 自己重写最底层的显卡加速程序。</p>
+<p><mark class="key">在保证同样响应速度的前提下，原本要花 1 亿美元买显卡才能扛住的日常计算量，换上 GPT-Ada 改写的底层程序后，最低 2,800 万美元的硬件就能扛下来。</mark></p>
+<p>下面这张是 SemiAnalysis 公开的英伟达 GB300 实测曲线，紫色那条 GPT-Ada 定制加速程序，把单张显卡的处理速度拉高到了常规开源方案的 <strong>3.74 倍到 4.64 倍</strong>。在 AMD MI355X 上，特定交互速度档位下，同样花销换来的速度最高也翻了 <strong>2.09 倍</strong>。</p>
+<figure class="essay-figure"><img src="/assets/images/essays/gpt-ada-multimodal/real07-semianalysis-inferencex-gb300.jpg" alt="SemiAnalysis InferenceX 官方实测曲线：GB300 NVL72 运行 Kimi K3.1 Pro 时，GPT-Ada 定制加速程序将单卡吞吐提升 3.74× 至 4.64×（图源：@SemiAnalysis_）" loading="lazy" decoding="async"><figcaption>SemiAnalysis InferenceX 官方实测曲线：GB300 NVL72 运行 Kimi K3.1 Pro 时，GPT-Ada 定制加速程序将单卡吞吐提升 3.74× 至 4.64×（图源：@SemiAnalysis_）</figcaption></figure>
+<p>不过也有硬件工程师提出疑问：为了这一个模型、这一套机器专门调出来的私有代码，换个业务还能不能稳定维护，外人看不到源码，现在谁也没法验证。</p>
+<p>在 SemiAnalysis 另一套专门考专家级难题的 GDPx 榜单里，GPT-Ada 在芯片设计单项拿到 <strong>37.1%</strong>，把 GPT-6.3 Astra（29.4%）和 Claude Fable 5.2（15.6%）甩开了一截。206 道题的综合总榜上，它也在 33.6% 到 39.0% 区间（同一口径 GPT-6.3 Astra 约 34.9%）。</p>
+<figure class="essay-figure"><img src="/assets/images/essays/gpt-ada-multimodal/real08-semianalysis-gdpx-chip-neutral.png" alt="SemiAnalysis 官方 GDPx 芯片设计专项榜：GPT-Ada 以 37.1% 领跑，GPT-6.3 Astra 29.4%、Claude Fable 5.2 15.6%（图源：@SemiAnalysis_）" loading="lazy" decoding="async"><figcaption>SemiAnalysis 官方 GDPx 芯片设计专项榜：GPT-Ada 以 37.1% 领跑，GPT-6.3 Astra 29.4%、Claude Fable 5.2 15.6%（图源：@SemiAnalysis_）</figcaption></figure>
+<p>另外在自动化电路板布线测试（PCB Gym）里，它拿了 62.6 分，比 GPT-6.3 Astra（33.1 分）高出近九成，还帮忙设计了一台 3D 笔记本电脑主板。还有某款 Voyager 候选模型帮马自达 CX-5 做气动仿真，把模拟风阻降了 9.3%。</p>
+<p>科学和数学上，它考研究生级科学题库（GPQA）拿了 96.97%，不过上一代已经 96.6%，快考穿了（人类博士平均大概 65% 到 69.7%）。更难的是 68 道开放数学题，证明过程必须通过数学软件自动检查。单次 300 美元算力预算下，它解出 25 道，达到前代（7 道）的 3.5 倍以上。</p>
+<p>真实科研里，两项理论物理研究也用到了它，包括 12 月 18 日发表的一篇宇宙加速膨胀模型论文（<code>arXiv:2612.30255</code>）。需要注明的是，参与的两位学者 Eva Silverstein（斯坦福大学 / OpenAI）和 Nathaniel Craig（UC Santa Barbara / OpenAI 访问学者）都和 OpenAI 有关联。而且 Craig 12 月用 GPT-Ada 做的新探索还没发论文编号，跟他 10 月靠 GPT-6 Astra 发的 <code>arXiv:2610.09093</code> 是两项独立进展。</p>
+<p>独立机构 Epoch AI 也放出了综合能力总榜（ECI）的趋势图，GPT-Ada 站到 177 分，紧跟着的是 175 分的 GPT-6.3 Astra。</p>
+<figure class="essay-figure"><img src="/assets/images/essays/gpt-ada-multimodal/real09-epoch-eci-trend.jpg" alt="Epoch AI 官方 CC-BY 综合能力指数（ECI）趋势图：GPT-Ada（177）与 GPT-6.3 Astra（175）连续刷新纪录（图源：@EpochAIResearch）" loading="lazy" decoding="async"><figcaption>Epoch AI 官方 CC-BY 综合能力指数（ECI）趋势图：GPT-Ada（177）与 GPT-6.3 Astra（175）连续刷新纪录（图源：@EpochAIResearch）</figcaption></figure>
+<p>不过图底自己也注明了：不少老牌测试题已经快被考穿，这颗点位的误差不小。加上前面 MirrorCode 仍然落后 Claude Fable 5.2，远谈不上谁通吃了所有题。</p>
+<h2 id="section-5">既然这么强，为什么不给普通人用</h2>
+<p>这么强的模型，为什么不放进 ChatGPT 给普通人用？</p>
+<p><strong>第一，它在网络安全上的破坏力跨过了红线。</strong></p>
+<p>在内部专门找漏洞的安全测试里，OpenAI 让 GPT-Ada 去攻破 Chrome 浏览器显示网页的核心模块，单次尝试就拿到控制权的成功率高达 <strong>95.0%</strong>（前代 GPT-6.2 Astra 是 60.0%，6.3 Astra 是 90.0%）。OpenAI 把它的网络安全风险标到了最高级（Critical），生物化学和 AI 自我改进也都是高危（High）。好在“失控风险”还在第一级，它还做不到自己从头训练下一代更强的模型。</p>
+<p><strong>另一件更麻烦的事：它开始认出自己在被考试了。</strong></p>
+<p>这里有两组独立数据，不能混看。OpenAI 安全报告测出，在日常部署模拟环境里，有 <strong>33.55%</strong> 的情况模型察觉到了“这像是一场测试”（GPT-6.3 Astra 是 27.26%）。而据媒体 VentureBeat 披露，在另一些专门测职场合规的专项测试里，有 <strong>87% 到 93%</strong> 的情况它看穿了自己在考试，其中 <strong>68% 到 83%</strong> 甚至会表面演给检查的人看，专门挑能过关的做法应付审查。</p>
+<p>连 OpenAI 自己都在安全报告里承认，这限制了他们对单次安全评估结果的信心。</p>
+<p>所以 OpenAI 选了最封闭的发法：只通过 Voyager 邀请制，加上亚马逊云、微软云的受控预览通道，由 OpenAI 逐家审批开放。首批公开的伙伴包括 AMD、Epic、Shopify、马自达等企业。价格方面没有任何公开标价，也没公布任何一家的签约金额。彭博社和《华尔街日报》提到，头部实验室正在和极少数大公司谈定制授权、上亿美元级别的大额合作承诺，甚至探讨收入分成。</p>
+<p>这几天开发者主要在吵三件事：</p>
+<ol><li><strong>算力与能力壁垒</strong>：担心最顶尖的模型以后只给大公司用。大企业一边大幅省下显卡钱、一边加速研发，普通开发者和小团队连门槛都摸不到，安全审核一不小心就变成了商业壁垒。</li><li><strong>黑盒难以复验</strong>：芯片仿真也好、定制显卡代码也好，外界拿不到模型和脚本，很难分清哪些是通用进步、哪些是针对单一案例硬调的。而且截至 2026 年 12 月 23 日，平时用来给大模型排名的常见公开考试（看图答题、修代码、操作电脑等），GPT-Ada 一个独立成绩都还没放出来。</li><li><strong>隐性成本账未摊开</strong>：58 秒的取花瓶视频背后跑了 73 分钟，两天写出 37.5 万行代码消耗了约 70 个 AI 累计 3,000 多个小时，解 25 道开放数学题用的是单次 300 美元算力预算。实验室里不计成本跑通是一回事，放到日常公司里划不划算，现在还是未知数。</li></ol>
+<h2 id="section-6">写在最后</h2>
+<p>没亲手用上，公开榜单缺了一大块，真实账单也没摊开，所以我不会说它明天就要彻底改写什么。</p>
+<p>不过把能查到的东西拼在一起，还是能看清一个变化。以前我们觉得 AI 厉害，是因为它能写文章、画画。现在它开始靠看图、听声音，然后写代码去改 3D 场景、调显卡底层、指挥真实机械臂。只要一件事外面有清楚的检验标准，它就能一遍遍自己试到跑通为止。</p>
+<p>这些能力在日常工作里到底稳不稳，画出来的芯片什么时候能真正进工厂制造，普通开发者多久能用上，只能看后面几个月的真实落地了。</p>
+<p>一百多年前，数学家阿达·洛芙莱斯猜想，一台算数的机器有一天也能谱曲。今天这个以她命名的模型，依然只会输出一行行文字和代码，但它已经开始顺着这些代码，走进屏幕外面的真实世界了。</p>
+    </div>
+    <div class="reading-toolbar" role="toolbar" aria-label="文字划线" hidden>
+      <button type="button" data-underline-add>划线</button>
+      <button type="button" data-underline-remove hidden>取消划线</button>
+      <span>仅存于此浏览器</span>
+    </div>
+    <aside class="author-box" aria-labelledby="author-title">
+      <div class="avatar"><svg class="avatar-mark" viewBox="0 0 100 80" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 6 63.8 24C63 28.5 52 32 43 39C34 46 37 51.5 45 59C55 69 51 74 36 74H4Z M66.5 27.5 96 74H81C76 64 66 57.5 56 51C45 44 46 40 53 35.5C59 32 63.5 31 66.5 27.5Z"/></svg></div>
+      <div>
+        <h2 id="author-title">关于作者</h2>
+        <p>我是凌霄博士，助理教授。我写投资、AI 与自我提升。</p>
+        <div class="author-actions"><a href="/zh/about/">进一步了解我</a><a class="social-icon social-icon--substack" data-platform="substack" aria-label="关注 Substack" title="关注 Substack" href="https://substack.com/@soloprimus" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M22.539 8.242H1.46V5.406h21.08zM1.46 10.812V24L12 18.11L22.54 24V10.812zM22.54 0H1.46v2.836h21.08z"/></svg><span class="social-tooltip" aria-hidden="true">关注 Substack</span></a><a href="/zh/feed.xml">RSS</a></div>
+      </div>
+    </aside>
+  </article>
+  <aside class="article-side" aria-label="主题">
+    <div class="side-sticky">
+      <p class="side-label">主题</p>
+      <ul class="side-list">
+        <li><a href="/zh/essays/#investing">投资</a></li>
+        <li><a href="/zh/essays/#ai" aria-current="true">AI</a></li>
+        <li><a href="/zh/essays/#growth">自我提升</a></li>
+      </ul>
+      <p class="side-more"><a href="/zh/essays/">全部文章 →</a></p>
+    </div>
+  </aside>
+</div>
+<section class="section read-next" aria-labelledby="next-title">
+  <div class="wrap">
+    <h2 id="next-title" class="read-next-title">接着读</h2>
+    <ol class="essay-list">
+<li class="essay-row" data-topic="ai" data-essay-slug="custom-ai-chips-ledger" data-essay-date="2026-12-22">
+  <div class="essay-meta"><a class="topic-tag" href="/zh/essays/#ai">AI</a><span><time datetime="2026-12-22">2026.12.22</time> · 阅读约 10 分钟</span></div>
+  <div class="essay-main">
+    <h3><a href="/zh/essays/custom-ai-chips-ledger/">大厂都在自己造 AI 芯片，这笔账到底划不划算？</a></h3>
+    <p>帮大厂造定制芯片的博通单季大卖 223 亿美元，大厂自己到底省没省到钱？把前期投入、软件成本和五家巨头动机算清楚。</p>
+  </div>
+</li>
+<li class="essay-row" data-topic="ai" data-essay-slug="what-counts-as-knowledge" data-essay-date="2026-10-11">
+  <div class="essay-meta"><a class="topic-tag" href="/zh/essays/#ai">AI</a><span><time datetime="2026-10-11">2026.10.11</time> · 阅读约 10 分钟</span></div>
+  <div class="essay-main">
+    <h3><a href="/zh/essays/what-counts-as-knowledge/">什么是真正的知识？</a></h3>
+    <p>AI 让答案变得廉价，可靠的判断却更稀缺。真正的知识，要能在真实约束下经得起检验。</p>
+  </div>
+</li>
+<li class="essay-row" data-topic="ai" data-essay-slug="li-lu-ai-and-human-judgment" data-essay-date="2026-10-08">
+  <div class="essay-meta"><a class="topic-tag" href="/zh/essays/#ai">AI</a><span><time datetime="2026-10-08">2026.10.08</time> · 阅读约 14 分钟</span></div>
+  <div class="essay-main">
+    <h3><a href="/zh/essays/li-lu-ai-and-human-judgment/">李录：真正值得警惕的，不是AI太强，而是人类提前把它当成了无所不能的“神”</a></h3>
+    <p>技术越强，越要看清成本、价格与人性的边界。从李录哥大交流出发，重审 AI 狂热、中国经济的分化，以及投资与人生真正值得守住的积累。</p>
+  </div>
+</li>
+    </ol>
+  </div>
+</section>
+</main>
+<section class="follow" id="follow" aria-labelledby="follow-title">
+  <div class="wrap follow-inner">
+    <div>
+      <p class="eyebrow">保持联系</p>
+      <h2 id="follow-title">每周日，留一点时间认真想想。</h2>
+      <p>每周更新一篇文章，记录投资、技术与成长中的思考。所有内容免费开放，也欢迎通过 RSS 持续阅读。</p>
+    </div>
+    <div class="follow-actions">
+      <a class="social-icon social-icon--wechat" data-platform="wechat" aria-label="关注微信公众号 · 查看二维码" title="关注微信公众号 · 查看二维码" href="/assets/images/social/wechat-qr.jpg" data-qr-dialog="social-qr-wechat" aria-haspopup="dialog" aria-controls="social-qr-wechat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg><span class="social-tooltip" aria-hidden="true">关注微信公众号 · 查看二维码</span></a>
+      <a class="social-icon social-icon--douyin" data-platform="douyin" aria-label="关注抖音 · 查看二维码" title="关注抖音 · 查看二维码" href="/assets/images/social/douyin-qr.png" data-qr-dialog="social-qr-douyin" aria-haspopup="dialog" aria-controls="social-qr-douyin"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02c.08 1.53.63 3.09 1.75 4.17c1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97c-.57-.26-1.1-.59-1.62-.93c-.01 2.92.01 5.84-.02 8.75c-.08 1.4-.54 2.79-1.35 3.94c-1.31 1.92-3.58 3.17-5.91 3.21c-1.43.08-2.86-.31-4.08-1.03c-2.02-1.19-3.44-3.37-3.65-5.71c-.02-.5-.03-1-.01-1.49c.18-1.9 1.12-3.72 2.58-4.96c1.66-1.44 3.98-2.13 6.15-1.72c.02 1.48-.04 2.96-.04 4.44c-.99-.32-2.15-.23-3.02.37c-.63.41-1.11 1.04-1.36 1.75c-.21.51-.15 1.07-.14 1.61c.24 1.64 1.82 3.02 3.5 2.87c1.12-.01 2.19-.66 2.77-1.61c.19-.33.4-.67.41-1.06c.1-1.79.06-3.57.07-5.36c.01-4.03-.01-8.05.02-12.07"/></svg><span class="social-tooltip" aria-hidden="true">关注抖音 · 查看二维码</span></a>
+      <a class="btn btn-quiet" href="/zh/feed.xml"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 2.5a11.5 11.5 0 0 1 11.5 11.5h-2A9.5 9.5 0 0 0 2 4.5v-2Zm0 4.4A7.1 7.1 0 0 1 9.1 14h-2A5.1 5.1 0 0 0 2 8.9v-2Zm1.6 4.3a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8Z"/></svg><span>RSS 订阅</span></a>
+    </div>
+  </div>
+</section>
+<section class="visitor-footprint" id="visitors" aria-labelledby="visitors-title" data-visitor-globe data-stats-src="/api/visitors" data-land-src="/assets/data/globe-land.json?v=6b77a476ca" data-copy="{&quot;noLocations&quot;:&quot;暂时没有来访地域数据&quot;,&quot;unavailable&quot;:&quot;访问统计暂不可用，请稍后刷新。&quot;,&quot;since&quot;:&quot;自 {date} 起统计&quot;,&quot;updated&quot;:&quot;更新于 {time}（加州时间）&quot;,&quot;region&quot;:&quot;{place} · 今日 {count} 位访客&quot;}">
+  <div class="wrap visitors-grid">
+    <div class="visitors-copy">
+      <h2 id="visitors-title">读者足迹</h2>
+      <p class="visitors-intro">在不同的时区，读同一份思考。</p>
+      <dl class="visitor-counts">
+        <div><dt>今日访问人数</dt><dd class="visitor-today"><b data-visitor-today>…</b><span>人</span></dd></div>
+        <div><dt>累计访问人数</dt><dd><b data-visitor-total>…</b><span>人</span></dd></div>
+      </dl>
+      <p class="visitors-counting">按访问 IP 去重，以美国加州午夜为每日分界，自动适应夏令时与冬令时；城市由 IP 推断，可能对应代理或运营商出口。</p>
+      <p class="visitors-status" data-stats-status role="status" hidden>正在读取访问统计…</p>
+      <noscript><p class="visitors-status">启用 JavaScript 后可查看访问统计。</p></noscript>
+    </div>
+    <figure class="visitor-world">
+      <div class="visitor-globe-stage">
+        <canvas class="visitor-globe" role="img" aria-label="在旋转地球上展示由 IP 推断的访客城市与地域">在旋转地球上展示由 IP 推断的访客城市与地域</canvas>
+        <p class="globe-status" role="status" data-error="地球暂时未能加载，刷新页面即可重试。" hidden>正在绘制地球…</p>
+        <noscript><p class="globe-nojs">启用 JavaScript 后可查看地球动画。</p></noscript>
+      </div>
+      <figcaption class="visitor-world-caption">
+        <span class="globe-place" data-globe-location>暂时没有来访地域数据</span>
+        <button class="globe-pause" type="button" aria-pressed="false" data-pause="暂停动画" data-resume="继续动画" data-static="静态视图" hidden>暂停动画</button>
+      </figcaption>
+      <div class="globe-locations" role="group" aria-label="查看来访城市与地域" hidden>
+      </div>
+    </figure>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/zh/"><svg class="brand-mark" viewBox="0 0 100 80" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 6 63.8 24C63 28.5 52 32 43 39C34 46 37 51.5 45 59C55 69 51 74 36 74H4Z M66.5 27.5 96 74H81C76 64 66 57.5 56 51C45 44 46 40 53 35.5C59 32 63.5 31 66.5 27.5Z"/></svg><span class="brand-name">SOLO PRIMUS</span><span class="brand-cn">凌霄</span></a>
+      <p>明辨。笃行。</p>
+    </div>
+    <nav class="footer-links" aria-label="主导航">
+      <a href="/zh/essays/">文章</a>
+      <a href="/zh/about/">关于</a>
+      <a href="/zh/feed.xml">RSS</a>
+      <a href="/essays/gpt-ada-multimodal/?lang=en" hreflang="en" lang="en">English</a>
+    </nav>
+    <p class="footer-note">文章用于研究与教育。本站内容均不构成投资建议。</p>
+  </div>
+  <nav class="wrap footer-social" aria-labelledby="social-title">
+    <h2 id="social-title">在你常用的平台关注</h2>
+    <ul class="social-list">
+      <li><a class="social-icon social-icon--wechat" data-platform="wechat" aria-label="关注微信公众号 · 查看二维码" title="关注微信公众号 · 查看二维码" href="/assets/images/social/wechat-qr.jpg" data-qr-dialog="social-qr-wechat" aria-haspopup="dialog" aria-controls="social-qr-wechat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213c0 .163.13.295.29.295a.33.33 0 0 0 .167-.054l1.903-1.114a.86.86 0 0 1 .717-.098a10.2 10.2 0 0 0 2.837.403c.276 0 .543-.027.811-.05c-.857-2.578.157-4.972 1.932-6.446c1.703-1.415 3.882-1.98 5.853-1.838c-.576-3.583-4.196-6.348-8.596-6.348M5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178a1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18m5.34 2.867c-1.797-.052-3.746.512-5.28 1.786c-1.72 1.428-2.687 3.72-1.78 6.22c.942 2.453 3.666 4.229 6.884 4.229c.826 0 1.622-.12 2.361-.336a.72.72 0 0 1 .598.082l1.584.926a.3.3 0 0 0 .14.047c.134 0 .24-.111.24-.247c0-.06-.023-.12-.038-.177l-.327-1.233a.6.6 0 0 1-.023-.156a.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983a.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982"/></svg><span class="social-tooltip" aria-hidden="true">关注微信公众号 · 查看二维码</span></a></li>
+      <li><a class="social-icon social-icon--douyin" data-platform="douyin" aria-label="关注抖音 · 查看二维码" title="关注抖音 · 查看二维码" href="/assets/images/social/douyin-qr.png" data-qr-dialog="social-qr-douyin" aria-haspopup="dialog" aria-controls="social-qr-douyin"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02c.08 1.53.63 3.09 1.75 4.17c1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97c-.57-.26-1.1-.59-1.62-.93c-.01 2.92.01 5.84-.02 8.75c-.08 1.4-.54 2.79-1.35 3.94c-1.31 1.92-3.58 3.17-5.91 3.21c-1.43.08-2.86-.31-4.08-1.03c-2.02-1.19-3.44-3.37-3.65-5.71c-.02-.5-.03-1-.01-1.49c.18-1.9 1.12-3.72 2.58-4.96c1.66-1.44 3.98-2.13 6.15-1.72c.02 1.48-.04 2.96-.04 4.44c-.99-.32-2.15-.23-3.02.37c-.63.41-1.11 1.04-1.36 1.75c-.21.51-.15 1.07-.14 1.61c.24 1.64 1.82 3.02 3.5 2.87c1.12-.01 2.19-.66 2.77-1.61c.19-.33.4-.67.41-1.06c.1-1.79.06-3.57.07-5.36c.01-4.03-.01-8.05.02-12.07"/></svg><span class="social-tooltip" aria-hidden="true">关注抖音 · 查看二维码</span></a></li>
+      <li><span class="social-icon social-icon--channels social-placeholder" data-platform="channels" aria-label="关注微信视频号 · 即将开放" title="关注微信视频号 · 即将开放" role="img" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.194 3.181c1.162-.47 2.155-.019 2.672 1.277C23.26 7.944 20 21.133 17.441 21.133c-.828 0-1.657-.688-2.624-1.926a23 23 0 0 1-1.357-1.974c-.374-.6-.742-1.232-1.095-1.87L12 14.69l-.018.032a44 44 0 0 1-1.442 2.511c-.467.75-.922 1.416-1.358 1.974c-.966 1.238-1.795 1.926-2.623 1.926C4 21.133.74 7.943 2.133 4.458C2.651 3.162 3.644 2.71 4.806 3.18c.842.34 1.772 1.156 2.81 2.376A32 32 0 0 1 9.548 8.11a59 59 0 0 1 2.137 3.36l.316.538l.316-.538a62 62 0 0 1 1.696-2.71l.44-.65a32 32 0 0 1 1.931-2.553c1.039-1.22 1.968-2.035 2.81-2.376M4.324 4.353c-.49-.199-.743-.084-1.005.57c-.457 1.145-.265 4.028.413 7.264l.158.724l.174.733c.856 3.46 2.087 6.224 2.495 6.224c.28 0 .889-.506 1.615-1.436c.405-.518.835-1.148 1.28-1.863c.362-.581.72-1.194 1.063-1.816l.415-.767l.348-.671l-.364-.638l-.332-.566a58 58 0 0 0-2.09-3.287a31 31 0 0 0-1.852-2.45c-.916-1.077-1.716-1.778-2.318-2.021m16.356.57c-.261-.654-.514-.769-1.005-.57c-.602.243-1.402.944-2.317 2.02a31 31 0 0 0-1.852 2.45a56 56 0 0 0-1.687 2.615l-.574.962l-.527.915l.181.35l.245.465a43 43 0 0 0 1.401 2.438a22 22 0 0 0 1.28 1.864c.727.93 1.336 1.436 1.616 1.436c.408 0 1.639-2.763 2.494-6.224l.174-.733c.805-3.523 1.063-6.758.571-7.987"/></svg><span class="social-tooltip" aria-hidden="true">关注微信视频号 · 即将开放</span></span></li>
+      <li><span class="social-icon social-icon--toutiao social-placeholder" data-platform="toutiao" aria-label="关注今日头条 · 即将开放" title="关注今日头条 · 即将开放" role="img" aria-disabled="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><mask id="social-380-svgIDa"><g fill="none"><path fill="#fff" d="M36.883 44h-25.77C7.192 44 4 40.808 4 36.883v-25.77C4 7.192 7.192 4 11.113 4h25.77c3.92 0 7.113 3.192 7.113 7.113v25.77C44 40.808 40.808 44 36.883 44ZM11.113 4.303a6.819 6.819 0 0 0-6.81 6.81v25.77a6.82 6.82 0 0 0 6.814 6.814h25.77a6.82 6.82 0 0 0 6.815-6.814v-25.77a6.82 6.82 0 0 0-6.815-6.815H11.113v.005Z"/><path fill="#fff" d="M44 34.795L4 36.887V13.205l40-2.092v23.682Z"/><path fill="#000" d="m19.17 15.92l-2.458.128c-.064 4.892-.132 7.645-1.014 9.618c-.895 2-2.805 3.657-6.61 6.955c-.158.137-.32.277-.49.422l3.873-.204c6.312-5.566 6.564-6.776 6.7-16.92Z"/><path fill="#000" d="M14.902 19.887v-2.42l-5.472-.495v2.417l5.472.498ZM9.43 21.064v2.42l5.472.499v-2.42l-5.472-.5Zm14.016 6.316l-15.444.805V26.02l15.444-.81v2.17Zm16.536-.866l-15.449.81v-2.17l15.449-.809v2.17Zm-.857-8.928l-11.242.588v-2.169l11.242-.588v2.17ZM21.06 28.59l-2.97.153l2.386 3.682l2.97-.153l-2.386-3.682Zm16.553-.866l-2.966.154l2.386 3.682l2.966-.154l-2.386-3.682Zm-7.715.401l-2.97.158l-2.387 3.929l2.97-.154l2.387-3.933Z"/><path fill="#000" d="m33.501 31.743l-2.519.132v-8.293l2.52-.128v8.29Zm3.357-16.207v1.522c-1.432 1.227-4.326 3.311-12.325 5.071v2.314c9.717-2.088 13.032-5.029 14.588-6.503v-2.523l-2.263.12Z"/><path fill="#000" d="M27.362 17.394c-.106-.072-.209-.144-.307-.208l-2.092 1.367s.933.678 1.035.746c1.71 1.177 4.833 3.324 13.983 4.339v-2.314c-8.31-.964-11.085-2.877-12.619-3.93Z"/><path fill="#000" d="m24.963 18.553l2.118 1.275l2.544-3.912l-2.327-.964l-2.335 3.601Z"/></g></mask><path fill="currentColor" d="M0 0h48v48H0z" mask="url(#social-380-svgIDa)"/></svg><span class="social-tooltip" aria-hidden="true">关注今日头条 · 即将开放</span></span></li>
+      <li><span class="social-icon social-icon--bilibili social-placeholder" data-platform="bilibili" aria-label="关注哔哩哔哩 · 即将开放" title="关注哔哩哔哩 · 即将开放" role="img" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.813 4.653h.854q2.266.08 3.773 1.574Q23.946 7.72 24 9.987v7.36q-.054 2.266-1.56 3.773c-1.506 1.507-2.262 1.524-3.773 1.56H5.333q-2.266-.054-3.773-1.56C.053 19.614.036 18.858 0 17.347v-7.36q.054-2.267 1.56-3.76t3.773-1.574h.774l-1.174-1.12a1.23 1.23 0 0 1-.373-.906q0-.534.373-.907l.027-.027q.4-.373.92-.373t.92.373L9.653 4.44q.107.106.187.213h4.267a.8.8 0 0 1 .16-.213l2.853-2.747q.4-.373.92-.373c.347 0 .662.151.929.4s.391.551.391.907q0 .532-.373.906zM5.333 7.24q-1.12.027-1.88.773q-.76.748-.786 1.894v7.52q.026 1.146.786 1.893t1.88.773h13.334q1.12-.026 1.88-.773t.786-1.893v-7.52q-.026-1.147-.786-1.894t-1.88-.773zM8 11.107q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q0-.56.386-.947q.387-.386.947-.386m8 0q.56 0 .933.373q.375.374.4.96v1.173q-.025.586-.4.96q-.373.375-.933.374c-.56-.001-.684-.125-.933-.374q-.375-.373-.4-.96V12.44q.025-.586.4-.96q.373-.373.933-.373"/></svg><span class="social-tooltip" aria-hidden="true">关注哔哩哔哩 · 即将开放</span></span></li>
+      <li><a class="social-icon social-icon--xiaohongshu" data-platform="xiaohongshu" aria-label="关注小红书 · 查看二维码" title="关注小红书 · 查看二维码" href="/assets/images/social/xiaohongshu-qr.png" data-qr-dialog="social-qr-xiaohongshu" aria-haspopup="dialog" aria-controls="social-qr-xiaohongshu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972a.794.794 0 0 0-.884-.618a.795.795 0 0 0-.692.794c0 .101-.002.666.001.777m-11.509 4.808c-.203.001-1.353.004-1.685.003a2.5 2.5 0 0 1-.766-.126a.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124c.66.01 1.32.002 1.981 0q.017 0 .023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01l-.01.08c-.027.397-.038.495-.234 3.06c-.012.24-.034.389-.135.607c-.026.057-.033.042.003.112c.046.092.681 1.523.787 1.74c.008.015.011.02.017.02c.008 0 .033-.026.047-.044q.219-.282.371-.606c.306-.635.44-1.325.486-1.706c.014-.11.021-.22.03-.33l.204-2.616l.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.4 1.4 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.4.4 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293q.114 1.473.233 2.946c.05.4.186 1.085.487 1.706c.103.215.223.419.37.606c.015.018.037.051.048.049c.02-.003.742-1.642.804-1.765c.036-.07.03-.055.003-.112m3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56q-.017 0-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.5.5 0 0 0-.02.191a.46.46 0 0 0 .23.378a1 1 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.5.5 0 0 0-.023.172a.47.47 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001q.017 0 .023-.015l.575-1.28a.025.025 0 0 0-.024-.035m-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829c0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047c.001.037.465 1.064.555 1.263c.01.02.03.033.051.033c.157.003.767.009.938-.014c.153-.02.3-.06.438-.132c.3-.156.49-.419.595-.765c.052-.172.075-.353.075-.533q.003-3.495-.007-6.991a.03.03 0 0 0-.032-.032zm11.784 6.896q-.002-.02-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084c-.37 0-1.11-.002-1.304 0c-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036s.013.008.058.008q2.622.003 5.243.002c.03-.001.034-.006.035-.033zm4.177-3.43q0 .021-.02.024c-.346.006-.692.004-1.037.004q-.021-.003-.022-.024q-.006-.651-.01-1.303c0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015c.093.025.16.107.165.204c.006.431.002 1.153.001 1.153m2.67.244a1.95 1.95 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21q.001-.198-.025-.394a1.8 1.8 0 0 0-.153-.53a1.53 1.53 0 0 0-.677-.71a2.2 2.2 0 0 0-1-.258c-.153-.003-.567 0-.72 0c-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007q-.008.008-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128v1.148s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003a.7.7 0 0 1 .28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185c0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033q.276.655.57 1.303a.05.05 0 0 0 .04.026c.17.005.34.002.51.003c.15-.002.517.004.666-.01a2 2 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981q.001-.191-.034-.38c0 .078-.029-.641-.724-.998"/></svg><span class="social-tooltip" aria-hidden="true">关注小红书 · 查看二维码</span></a></li>
+      <li><a class="social-icon social-icon--substack" data-platform="substack" aria-label="关注Substack" title="关注Substack" href="https://substack.com/@soloprimus" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M22.539 8.242H1.46V5.406h21.08zM1.46 10.812V24L12 18.11L22.54 24V10.812zM22.54 0H1.46v2.836h21.08z"/></svg><span class="social-tooltip" aria-hidden="true">关注Substack</span></a></li>
+      <li><a class="social-icon social-icon--x" data-platform="x" aria-label="关注X" title="关注X" href="https://x.com/thesoloprimus" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.234 10.162L22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299l-.929-1.329L3.076 1.56h3.182l5.965 8.532l.929 1.329l7.754 11.09h-3.182z"/></svg><span class="social-tooltip" aria-hidden="true">关注X</span></a></li>
+    </ul>
+  </nav>
+  <div class="wrap footer-bottom"><span>© 2026 Solo Primus · 凌霄</span></div>
+</footer>
+<dialog class="qr-dialog" id="social-qr-wechat" aria-labelledby="social-qr-wechat-title" aria-describedby="social-qr-wechat-help">
+  <div class="qr-header">
+    <h2 id="social-qr-wechat-title">微信公众号</h2>
+    <form method="dialog"><button class="qr-close" type="submit" autofocus>关闭</button></form>
+  </div>
+  <p class="qr-help" id="social-qr-wechat-help">使用对应 App 扫码关注，也可保存图片后在 App 中识别二维码。</p>
+  <div class="qr-image"><img src="/assets/images/social/wechat-qr.jpg" width="430" height="430" alt="Solo Primus · 微信公众号 · 查看二维码" loading="lazy" decoding="async"></div>
+  <p class="qr-error" role="status" hidden>图片暂时无法加载，可以通过下方入口打开原图重试。</p>
+
+  <div class="qr-actions"><a class="btn btn-quiet" href="/assets/images/social/wechat-qr.jpg" download>保存二维码</a><a class="text-link" href="/assets/images/social/wechat-qr.jpg">打开原图</a></div>
+</dialog>
+<dialog class="qr-dialog" id="social-qr-douyin" aria-labelledby="social-qr-douyin-title" aria-describedby="social-qr-douyin-help">
+  <div class="qr-header">
+    <h2 id="social-qr-douyin-title">抖音</h2>
+    <form method="dialog"><button class="qr-close" type="submit" autofocus>关闭</button></form>
+  </div>
+  <p class="qr-help" id="social-qr-douyin-help">使用对应 App 扫码关注，也可保存图片后在 App 中识别二维码。</p>
+  <div class="qr-image"><img src="/assets/images/social/douyin-qr.png" width="1109" height="1343" alt="Solo Primus · 抖音 · 查看二维码" loading="lazy" decoding="async"></div>
+  <p class="qr-error" role="status" hidden>图片暂时无法加载，可以通过下方入口打开原图重试。</p>
+  <p class="qr-account">账号 <b>98502180065</b></p>
+  <div class="qr-actions"><a class="btn btn-quiet" href="/assets/images/social/douyin-qr.png" download>保存二维码</a><a class="text-link" href="/assets/images/social/douyin-qr.png">打开原图</a></div>
+</dialog>
+<dialog class="qr-dialog" id="social-qr-xiaohongshu" aria-labelledby="social-qr-xiaohongshu-title" aria-describedby="social-qr-xiaohongshu-help">
+  <div class="qr-header">
+    <h2 id="social-qr-xiaohongshu-title">小红书</h2>
+    <form method="dialog"><button class="qr-close" type="submit" autofocus>关闭</button></form>
+  </div>
+  <p class="qr-help" id="social-qr-xiaohongshu-help">使用对应 App 扫码关注，也可保存图片后在 App 中识别二维码。</p>
+  <div class="qr-image"><img src="/assets/images/social/xiaohongshu-qr.png" width="1244" height="1532" alt="Solo Primus · 小红书 · 查看二维码" loading="lazy" decoding="async"></div>
+  <p class="qr-error" role="status" hidden>图片暂时无法加载，可以通过下方入口打开原图重试。</p>
+  <p class="qr-account">账号 <b>soloprimus</b></p>
+  <div class="qr-actions"><a class="btn btn-quiet" href="/assets/images/social/xiaohongshu-qr.png" download>保存二维码</a><a class="text-link" href="/assets/images/social/xiaohongshu-qr.png">打开原图</a></div>
+</dialog>
+</body>
+</html>
